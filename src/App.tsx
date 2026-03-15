@@ -1,7 +1,10 @@
 import { useState } from "react";
-import reactLogo from "./assets/react.svg";
+import { SerializedEditorState } from "lexical"
+import { Editor } from "@/components/editor/editor"
 import { invoke } from "@tauri-apps/api/core";
-import "./App.css";
+import { Button } from "@/components/ui/button";
+import { ModeToggle } from "@/components/mode-toggle";
+
 
 function App() {
   const [greetMsg, setGreetMsg] = useState("");
@@ -12,25 +15,53 @@ function App() {
     setGreetMsg(await invoke("greet", { name }));
   }
 
-  return (
-    <main className="container">
-      <h1>Welcome to Tauri + React</h1>
+  const initialValue = {
+    root: {
+      children: [
+        {
+          children: [
+            {
+              detail: 0,
+              format: 0,
+              mode: "normal",
+              style: "",
+              text: "Hello World 🚀",
+              type: "text",
+              version: 1,
+            },
+          ],
+          direction: "ltr",
+          format: "",
+          indent: 0,
+          type: "paragraph",
+          version: 1,
+        },
+      ],
+      direction: "ltr",
+      format: "",
+      indent: 0,
+      type: "root",
+      version: 1,
+    },
+  } as unknown as SerializedEditorState
 
-      <div className="row">
-        <a href="https://vite.dev" target="_blank">
-          <img src="/vite.svg" className="logo vite" alt="Vite logo" />
-        </a>
-        <a href="https://tauri.app" target="_blank">
-          <img src="/tauri.svg" className="logo tauri" alt="Tauri logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
+  const [editorState, setEditorState] =
+    useState<SerializedEditorState>(initialValue)
+
+  return (
+    <main className="relative flex flex-col items-center justify-center min-h-screen p-12 text-center">
+      <div className="absolute top-4 right-4">
+        <ModeToggle />
       </div>
-      <p>Click on the Tauri, Vite, and React logos to learn more.</p>
+      <h1 className="text-4xl font-bold mb-8 tracking-tight">Welcome to Solara</h1>
+      <Editor
+        editorSerializedState={editorState}
+        onSerializedChange={(value) => setEditorState(value)}
+      />
+
 
       <form
-        className="row"
+        className="flex justify-center gap-2 mb-4"
         onSubmit={(e) => {
           e.preventDefault();
           greet();
@@ -38,12 +69,13 @@ function App() {
       >
         <input
           id="greet-input"
+          className="rounded-lg border border-input bg-background px-3 py-2 text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
           onChange={(e) => setName(e.currentTarget.value)}
           placeholder="Enter a name..."
         />
-        <button type="submit">Greet</button>
+        <Button type="submit">Greet</Button>
       </form>
-      <p>{greetMsg}</p>
+      <p className="mt-4 font-medium">{greetMsg}</p>
     </main>
   );
 }
