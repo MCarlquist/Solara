@@ -13,7 +13,7 @@ import { Button } from "@/components/ui/button";
 const FullPageEditor = () => {
   const navigate = useNavigate();
   return (
-    <div className="fixed inset-0 z-[100] bg-background flex flex-col">
+    <div className="fixed inset-0 z-100 bg-background flex flex-col">
       <header className="flex items-center justify-between p-4 border-b">
         <div className="flex items-center gap-4">
           <Button variant="ghost" size="icon" onClick={() => navigate(-1)}>

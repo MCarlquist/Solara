@@ -22,7 +22,7 @@ export function Plugins() {
           contentEditable={
             <div className="">
               <div className="" ref={onRef}>
-                <ContentEditable placeholder={"Start typing ..."} />
+                <ContentEditable placeholder={"Start typing"} />
               </div>
             </div>
           }

@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { ModeToggle } from "@/components/mode-toggle";
 
 
+
 function App() {
 
     const initialValue = {
@@ -41,11 +42,7 @@ function App() {
         useState<SerializedEditorState>(initialValue)
 
     return (
-        <main className="relative flex flex-col items-center justify-center min-h-screen p-12 text-center">
-            <div className="absolute top-4 right-4">
-                <ModeToggle />
-            </div>
-            <h1 className="text-4xl font-bold mb-8 tracking-tight">Welcome to Solara</h1>
+        <main className="relative flex flex-col items-center justify-center min-h-screen text-center">
             <Editor
                 editorSerializedState={editorState}
                 onSerializedChange={(value) => setEditorState(value)}
