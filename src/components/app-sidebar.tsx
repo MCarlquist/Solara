@@ -16,8 +16,7 @@ import {
   SidebarMenuItem,
   useSidebar,
 } from "@/components/ui/sidebar"
-import { Switch } from "@/components/ui/switch"
-import { InboxIcon, FileIcon, SendIcon, ArchiveXIcon, Trash2Icon, BookOpen, Files, Search, Tags, Heart } from "lucide-react"
+import { InboxIcon, FileIcon, SendIcon, ArchiveXIcon, Trash2Icon, BookOpen, Files, Search, Tags, Heart, PlusIcon } from "lucide-react"
 import FilesList from "@/pages/FilesList"
 import SearchList from "@/pages/SearchList"
 import TagList from "@/pages/TagList"
@@ -71,7 +70,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
   // Note: I'm using state to show active item.
   // IRL you should use the url/router.
   const location = useLocation()
-  const activeItem = data.navMain.find((item) => item.url === location.pathname) || data.navMain[0]
+  const activeItem = data.navMain.find((item) => location.pathname.startsWith(item.url)) || data.navMain[0]
   const { setOpen } = useSidebar()
   return (
     <Sidebar
@@ -142,14 +141,19 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
             <div className="text-base font-medium text-foreground">
               {activeItem.title}
             </div>
+            <Label className="flex items-center gap-2 text-sm">
+              <NavLink to={`/new`}>
+                <PlusIcon className="shadow-none size-4" />
+              </NavLink>
+            </Label>
           </div>
         </SidebarHeader>
         <SidebarContent>
           <Routes>
-            <Route path="/files*" element={<FilesList />} />
-            <Route path="/search*" element={<SearchList />} />
-            <Route path="/tags*" element={<TagList />} />
-            <Route path="/favorites*" element={<div className="p-4">No favorites yet.</div>} />
+            <Route path="/files/*" element={<FilesList />} />
+            <Route path="/search/*" element={<SearchList />} />
+            <Route path="/tags/*" element={<TagList />} />
+            <Route path="/favorites/*" element={<div className="p-4">No favorites yet.</div>} />
           </Routes>
         </SidebarContent>
       </Sidebar>

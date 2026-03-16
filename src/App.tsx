@@ -3,6 +3,37 @@ import { ModeToggle } from "@/components/mode-toggle";
 import { SidebarProvider, SidebarInset } from "./components/ui/sidebar";
 import { AppSidebar } from "./components/app-sidebar";
 import { MainWindow } from "./components/main-window";
+import { Editor } from "./components/editor/editor";
+
+import { useNavigate } from "react-router-dom";
+import { XIcon } from "lucide-react";
+import { Button } from "@/components/ui/button";
+
+// Full Page Editor Wrapper
+const FullPageEditor = () => {
+  const navigate = useNavigate();
+  return (
+    <div className="fixed inset-0 z-[100] bg-background flex flex-col">
+      <header className="flex items-center justify-between p-4 border-b">
+        <div className="flex items-center gap-4">
+          <Button variant="ghost" size="icon" onClick={() => navigate(-1)}>
+            <XIcon className="size-5" />
+          </Button>
+          <h2 className="text-lg font-semibold">New Draft</h2>
+        </div>
+        <div className="flex items-center gap-2">
+          <ModeToggle />
+          <Button>Save</Button>
+        </div>
+      </header>
+      <main className="flex-1 overflow-auto p-4 md:p-8 flex justify-center">
+        <div className="w-full max-w-4xl">
+          <Editor />
+        </div>
+      </main>
+    </div>
+  );
+};
 
 // Detail views for the MainWindow
 const FileDetail = () => {
@@ -25,9 +56,8 @@ const TagDetail = () => {
   );
 };
 
-
-function App() {
-
+// The standard application shell with sidebar
+const MainLayout = () => {
   return (
     <SidebarProvider style={
       {
@@ -60,6 +90,17 @@ function App() {
         </SidebarInset>
       </div>
     </SidebarProvider>
+  );
+};
+
+
+function App() {
+  return (
+    <Routes>
+      <Route path="/new" element={<FullPageEditor />} />
+      <Route path="/:section/new" element={<FullPageEditor />} />
+      <Route path="*" element={<MainLayout />} />
+    </Routes>
   );
 }
 
